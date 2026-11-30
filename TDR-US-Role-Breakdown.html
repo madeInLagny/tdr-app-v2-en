@@ -191,6 +191,10 @@
       overflow: auto;
     }
 
+    .table-orientation-note {
+      display: none;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -439,6 +443,12 @@
       td:nth-child(2) {
         width: 200px;
         min-width: 200px;
+      }
+    }
+
+    @media (max-width: 767px) and (orientation: portrait) {
+      .table-orientation-note {
+        display: block;
       }
     }
   </style>
@@ -709,12 +719,12 @@
 <!-- Call Out Header -->
 <header id="callOutHeader" class="callOutBackgroundColor">
   <div class="container p-2 text-center fw-bold callOutColor">
-    <a href="/eu-2026-import-regulations-cost-impact-tool.html?utm_source=Website&utm_medium=TopBanner" class="fw-bold callOutColor"
+    <a href="/us-ior-self-check.html?utm_source=Website&utm_medium=TopBanner" class="fw-bold callOutColor"
       target="_blank">
       <span style="color: darkgoldenrod"><i class="bi-exclamation-circle-fill"></i> <!-- New! --></span>
       <!-- <img src="./images/flags/eu.svg" alt="EU flag" style="width:18px;height:18px;display:inline-block;"
         loading="lazy" /> -->
-      Know before you ship. 2026 EU customs calculator <i class="bi-arrow-right-square"></i></a>
+      US IOR Conditions Are Changing. Check Impact On Your Business <i class="bi-arrow-right-square"></i></a>
   </div>
 </header>
 <!-- End of Call Out Header -->
@@ -926,6 +936,9 @@
       </section>
 
       <div class="card">
+        <div class="alert alert-info table-orientation-note" role="alert">
+          For a better experience, view this table in landscape orientation.
+        </div>
         <div class="wrap">
           <table>
             <thead>

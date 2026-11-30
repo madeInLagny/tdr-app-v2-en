@@ -423,12 +423,12 @@
 <!-- Call Out Header -->
 <header id="callOutHeader" class="callOutBackgroundColor">
   <div class="container p-2 text-center fw-bold callOutColor">
-    <a href="/eu-2026-import-regulations-cost-impact-tool.html?utm_source=Website&utm_medium=TopBanner" class="fw-bold callOutColor"
+    <a href="/us-ior-self-check.html?utm_source=Website&utm_medium=TopBanner" class="fw-bold callOutColor"
       target="_blank">
       <span style="color: darkgoldenrod"><i class="bi-exclamation-circle-fill"></i> <!-- New! --></span>
       <!-- <img src="./images/flags/eu.svg" alt="EU flag" style="width:18px;height:18px;display:inline-block;"
         loading="lazy" /> -->
-      Know before you ship. 2026 EU customs calculator <i class="bi-arrow-right-square"></i></a>
+      US IOR Conditions Are Changing. Check Impact On Your Business <i class="bi-arrow-right-square"></i></a>
   </div>
 </header>
 <!-- End of Call Out Header -->
@@ -676,6 +676,9 @@
                 <div class="col-md-12 form-group">
                   <label for="contact-message">Message</label>
                   <textarea class="form-control" id="contact-message" name="message" rows="6" required></textarea>
+                  <small id="iorShareNotice" class="form-text text-lightSamaritan" role="status" hidden>
+                    Your IOR self-check summary has been added. Please review or edit it before submitting.
+                  </small>
                 </div>
 
                 <div class="w-100"></div>
@@ -866,6 +869,35 @@
 
       document.body.style.overflow = "hidden";
       vpnWarningModal.showModal();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const shareStorageKey = "tdrIorSelfCheckSummary";
+      const messageField = document.getElementById("contact-message");
+      const shareNotice = document.getElementById("iorShareNotice");
+      let summary;
+
+      try {
+        summary = window.sessionStorage.getItem(shareStorageKey);
+      } catch (error) {
+        console.error("Unable to retrieve the IOR assessment for the contact form.", error);
+        shareNotice.textContent = "Your browser could not retrieve the IOR self-check summary. Please return to the assessment and use Download summary to share it.";
+        shareNotice.hidden = false;
+        return;
+      }
+
+      if (!summary) return;
+
+      messageField.value = messageField.value
+        ? `${messageField.value}\n\n${summary}`
+        : summary;
+      shareNotice.hidden = false;
+
+      try {
+        window.sessionStorage.removeItem(shareStorageKey);
+      } catch (error) {
+        console.error("Unable to clear the staged IOR assessment after pre-filling the contact form.", error);
+      }
     });
 
     document.addEventListener("DOMContentLoaded", function () {
